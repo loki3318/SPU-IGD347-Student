@@ -61,6 +61,18 @@ public class Player : Character
             _isAttacking = false;
         }
     }
+    public override void TakeDamage(int amount)
+    {
+        base.TakeDamage(amount);
+        GameManager.instance.UpdateHealthBar(health, maxHealth);
+    }
+    public override void Heal(int amount)
+    {
+        base.Heal(amount);
+        GameManager.instance.UpdateHealthBar(health, maxHealth);
+
+
+    }
     private void Interact(bool interactable)
     {
         if (interactable)

@@ -4,19 +4,21 @@ using UnityEngine.SceneManagement; // สำคัญมากสำหรับ Scene Management
 
 public class LoadSceneManager : MonoBehaviour
 {
-    // 1. Singleton Instance
+    public static LoadSceneManager instance;
    
     [Header("Loading Screen Reference")]
     public GameObject loadingScreenPanel; // อ้างอิงถึง Panel ที่ใช้เป็นหน้าจอโหลด
 
-    // 3. Singleton Initialization
- 
-
-    // ------------------- Core Functionality -------------------
-
-    /// <summary>
-    /// เมธอดหลักสำหรับโหลดฉากใหม่แบบซิงโครนัส
-    /// </summary>
+    void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+            Destroy(gameObject);
+    }
     public void LoadNewScene(string sceneName)
     {
         StartCoroutine(LoadSceneCoroutine(sceneName));

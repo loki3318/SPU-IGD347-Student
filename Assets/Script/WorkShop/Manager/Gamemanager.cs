@@ -1,15 +1,10 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-
-// กำหนดให้เป็น sealed เพื่อป้องกันการสืบทอด
 public class GameManager : MonoBehaviour
 {
-    // 1. Private Static Field (The Singleton Instance)
-    // ใช้ backing field เพื่อควบคุมการเข้าถึง
+    public static GameManager instance;
 
-    // 2. Public Static Property (Global Access Point)
-   
     [Header("Game State")]
     public int currentScore = 0;
     public bool isGamePaused = false;
@@ -19,10 +14,15 @@ public class GameManager : MonoBehaviour
     public TMP_Text scoreText;
     public Slider HPBar;
 
-    // 3. Private Constructor Logic (ใช้ Awake() แทน Constructor ปกติใน Unity)
     private void Awake()
     {
-        // ตรวจสอบว่ามี Instance อยู่แล้วหรือไม่
+        if (instance == null)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else 
+            Destroy(gameObject);
        
     }
 
@@ -30,11 +30,17 @@ public class GameManager : MonoBehaviour
 
     public void UpdateHealthBar(int currentHealth, int maxHealth)
     {
-       
+        if (HPBar != null)
+        {
+            HPBar.value = currentHealth;
+            HPBar.maxValue = maxHealth;
+        }
     }
     public void AddScore(int amount)
     {
-        
+        currentScore += amount;
+        scoreText.text = currentScore.ToString();
+        Debug.Log(currentScore);
     }
 
     public void TogglePause()
